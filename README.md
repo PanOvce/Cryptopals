@@ -33,3 +33,12 @@ npm run dev
 
 Run `npm run lint` and `npm run build` inside `frontend/` to check the code
 and produce a production build.
+
+## GitHub Pages
+
+Pull requests run the Rust and frontend checks. After those checks pass on a
+push to `main`, GitHub Actions publishes `frontend/dist/` to
+[GitHub Pages](https://panovce.github.io/Cryptopals/).
+
+To preview the production build, run `npm run build` and `npm run preview`
+in `frontend/`, then open the printed URL under `/Cryptopals/`.
