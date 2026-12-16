@@ -1,8 +1,8 @@
 # Cryptopals
 
 The Cargo workspace separates Rust implementations in `crates/cryptopals-core`
-from browser bindings in `crates/cryptopals-wasm`. The React frontend currently
-runs independently.
+from browser bindings in `crates/cryptopals-wasm`. The React echo form calls Rust through
+WebAssembly. Text stays in the browser.
 
 ## Development tools
 
@@ -11,8 +11,8 @@ Use the same versions locally and in CI.
 - Install rustup. Cargo reads `rust-toolchain.toml` to select Rust 1.100.1,
   rustfmt, Clippy and the `wasm32-unknown-unknown` target.
 - Use Node.js 24.22.1 with npm. With nvm, run `nvm install` from the repository root.
-- For the upcoming browser integration, install wasm-pack 0.15.2 with
-  `cargo install wasm-pack --version 0.15.2 --locked`.
+- Run `npm ci` in `frontend/` to install wasm-pack 0.15.2 and the React tools.
+  The first Wasm build downloads the matching wasm-bindgen tools.
 
 ## Local development
 
@@ -31,8 +31,14 @@ npm ci
 npm run dev
 ```
 
+Vite starts after npm builds the development Wasm package in
+`frontend/src/wasm-pkg/`. After editing Rust, run `npm run predev` in
+`frontend/` and reload the page, or restart `npm run dev`. Generated files
+are ignored by Git.
+
 Run `npm run lint` and `npm run build` inside `frontend/` to check the code
-and produce a production build.
+and produce a production build. The build compiles Wasm in release mode
+before checking TypeScript and bundling React.
 
 ## GitHub Pages
 
