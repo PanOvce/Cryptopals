@@ -1,0 +1,10 @@
+/PLAN.md
+/target/
+node_modules/
+/frontend/src/wasm-pkg/
+/frontend/dist/
+.idea/
+.vscode/
+*.log
+*.local
+.DS_Store
