@@ -1,8 +1,37 @@
 # Cryptopals
 
 The Cargo workspace separates Rust implementations in `crates/cryptopals-core`
-from browser bindings in `crates/cryptopals-wasm`. The React echo form calls Rust through
+from browser bindings in `crates/cryptopals-wasm`. The React runner calls Rust through
 WebAssembly. Text stays in the browser.
+
+## Verify a solution
+
+Use the sidebar picker to switch among all eight [Cryptopals sets](https://cryptopals.com/).
+The URL fragment selects the challenge by its global ID, from `#challenge-1`
+through `#challenge-66`.
+
+1. Start the development server as described below. Select **Rust echo** and
+   run it to check the connection independently of your solutions.
+2. Implement your function in `crates/cryptopals-core/src/lib.rs` or a module
+   under it. Add a match arm to `run_challenge` before the unfinished fallback.
+   For a function returning `Result<String, String>`, the first arm could be
+   `1 => hex_to_base64(input).map(Some),`. The second field is passed as
+   `parameter` for challenges 2, 5, 7, 9, 10, 18 and 28. Otherwise it is an empty string.
+3. Return `Ok(Some(output))` for success, including an empty string, or
+   `Err(message)` for a rejected input. `Ok(None)` means unfinished.
+4. After Vite reloads, select the challenge and click **Run challenge**.
+   **Example** compares the returned text exactly, including whitespace and
+   case. For **Self-test**, both arguments are empty strings. Run your own
+   assertions in Rust and return `Ok(Some("ok".into()))` only when they pass.
+   A failed check can return `Err(message)`. The UI trusts this result.
+5. **Custom** lets you supply both input and expected output. Only examples
+   and self-tests count toward per-set progress, which resets on reload.
+
+[Set 1](https://cryptopals.com/sets/1) challenges 1 and 2 use the published
+examples. Challenges 3–10, 15, 18, 21 and 28 use small local fixtures.
+The other challenges use self-tests. See
+`frontend/src/challenges.ts` for the expected text formats. A passing example
+only checks one case. Add native tests for edge cases alongside each solution.
 
 ## Development tools
 
