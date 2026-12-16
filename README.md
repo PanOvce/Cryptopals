@@ -31,10 +31,11 @@ npm ci
 npm run dev
 ```
 
-Vite starts after npm builds the development Wasm package in
-`frontend/src/wasm-pkg/`. After editing Rust, run `npm run predev` in
-`frontend/` and reload the page, or restart `npm run dev`. Generated files
-are ignored by Git.
+`npm run dev` builds WebAssembly before starting Vite. Saving a Rust source
+file under `crates/` or a workspace or crate `Cargo.toml` triggers another
+build. On success, Vite reloads the whole page, resetting form state.
+If compilation fails, check the terminal, fix the error and save again.
+Generated files in `frontend/src/wasm-pkg/` are ignored by Git.
 
 Run `npm run lint` and `npm run build` inside `frontend/` to check the code
 and produce a production build. The build compiles Wasm in release mode
